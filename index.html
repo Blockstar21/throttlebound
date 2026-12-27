@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Throttlebound</title>
+<meta name="claude:search" content="Throttlebound is an original 3D racing game for VR headsets, phones and computers that puts every kind of racing in one garage. Street races run tuned cars along a sunset coast road with police chases that can be turned off; off-road races send long-travel buggies over desert jumps. Dirt bikes, stock cars and open-wheel racing are listed as coming. Rivals, time trials with a ghost, paint and upgrades. Works with hands on the wheel in a headset, touch, keyboard and Bluetooth controllers.">
+<meta name="description" content="Every kind of racing in one game. Pick street or off-road, tune your car and go.">
+<meta name="theme-color" content="#0c1b26">
+<meta property="og:title" content="Throttlebound">
+<meta property="og:description" content="Every kind of racing in one game.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Throttlebound">
+<meta property="og:url" content="https://blockstar21.github.io/throttlebound/">
+<meta property="og:image" content="https://blockstar21.github.io/throttlebound/icons/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red sports car on a coast road at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Throttlebound">
+<style>
+@font-face{font-family:"Saira Condensed";font-weight:600;src:url(fonts/saira-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-weight:800;src:url(fonts/saira-condensed-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Saira;font-weight:500;src:url(fonts/saira-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Saira;font-weight:600;src:url(fonts/saira-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0c1b26;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#safe{position:fixed;visibility:hidden;padding:var(--st) var(--sr) var(--sb) var(--sl)}
+#account{position:fixed;z-index:3;top:calc(12px + var(--st));right:calc(12px + var(--sr));display:none}
+#loading{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:calc(24px + var(--st)) calc(24px + var(--sr)) calc(24px + var(--sb)) calc(24px + var(--sl));background:linear-gradient(180deg,#0c1b26 0%,#17394a 46%,#c4532a 76%,#f0a04a 100%);color:#f6ead2;font:500 17px/1.4 Saira,Arial,sans-serif;text-align:center;transition:opacity .7s}
+#loading.gone{opacity:0;pointer-events:none}
+#loading h1{margin:0;font:800 clamp(44px,12vw,104px)/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:-.005em;transform:skewX(-9deg)}
+#loading h1 b{color:#ff5a1f;font-weight:800;text-shadow:0 0 1px #0c1b26}
+#loading p{margin:0;min-height:1.4em}
+#bar{height:8px;border-radius:4px;background:rgba(246,234,210,.25);overflow:hidden;width:min(320px,70vw);transform:skewX(-20deg)}
+#loadFill{display:block;height:100%;width:3%;background:#f6ead2;transition:width .25s}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Throttlebound game view"></canvas>
+<canvas id="hud" aria-label="Controls and menus"></canvas>
+<div id="safe"></div>
+<div id="account"></div>
+<div id="loading"><h1>THROTTLE<b>BOUND</b></h1><div id="bar"><i id="loadFill"></i></div><p id="loadText">Opening the garage</p></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
