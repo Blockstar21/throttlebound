@@ -36,13 +36,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0c1b26;overscroll-beh
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #safe{position:fixed;visibility:hidden;padding:var(--st) var(--sr) var(--sb) var(--sl)}
 #account{position:fixed;z-index:3;top:calc(12px + var(--st));right:calc(12px + var(--sr));display:none}
-#loading{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:calc(24px + var(--st)) calc(24px + var(--sr)) calc(24px + var(--sb)) calc(24px + var(--sl));background:linear-gradient(180deg,#0c1b26 0%,#17394a 46%,#c4532a 76%,#f0a04a 100%);color:#f6ead2;font:500 17px/1.4 Saira,Arial,sans-serif;text-align:center;transition:opacity .7s}
+#loading{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:calc(24px + var(--st)) calc(24px + var(--sr)) calc(24px + var(--sb)) calc(24px + var(--sl));background:radial-gradient(circle at 50% 42%,#1f3d52,#0c1b26 74%);color:#f6ead2;font:500 17px/1.4 Saira,Arial,sans-serif;text-align:center;transition:opacity .7s}
 #loading.gone{opacity:0;pointer-events:none}
-#loading h1{margin:0;font:800 clamp(44px,12vw,104px)/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:-.005em;transform:skewX(-9deg)}
-#loading h1 b{color:#ff5a1f;font-weight:800;text-shadow:0 0 1px #0c1b26}
+#loading img{display:block;width:min(88vw,640px);height:auto;filter:drop-shadow(0 12px 22px rgba(0,0,0,.45))}
 #loading p{margin:0;min-height:1.4em}
 #bar{height:8px;border-radius:4px;background:rgba(246,234,210,.25);overflow:hidden;width:min(320px,70vw);transform:skewX(-20deg)}
-#loadFill{display:block;height:100%;width:3%;background:#f6ead2;transition:width .25s}
+#loadFill{display:block;height:100%;width:3%;background:#ff8a1f;transition:width .25s}
 </style>
 </head>
 <body>
@@ -50,7 +49,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 <canvas id="hud" aria-label="Controls and menus"></canvas>
 <div id="safe"></div>
 <div id="account"></div>
-<div id="loading"><h1>THROTTLE<b>BOUND</b></h1><div id="bar"><i id="loadFill"></i></div><p id="loadText">Opening the garage</p></div>
+<div id="loading"><img src="assets/logo.webp" alt="Throttlebound" width="1280" height="344" fetchpriority="high"><div id="bar"><i id="loadFill"></i></div><p id="loadText">Opening the garage</p></div>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
