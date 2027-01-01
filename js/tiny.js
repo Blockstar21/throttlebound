@@ -62,12 +62,18 @@ export function tinySky(W, frag) { const r = W.r; if (!W.cubeRT) { W.cubeRT = ne
   const s = new T.Scene(), m = new T.Mesh(W.sky.geometry, W.skyB); m.frustumCulled = false; s.add(m); const c = new T.CubeCamera(.1, 300, W.cubeRT), xr = r.xr.enabled; r.xr.enabled = false; c.update(r, s); r.xr.enabled = xr;
   const u = W.su, D = U.uSunD.value, S = U.uSunC.value, N = 900, out = AMB.value.map(() => [0, 0, 0, 0]), ax = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], top = u.uTop.value, mid = u.uMid.value, low = u.uLow.value, gr = u.uGr.value, sl = Math.hypot(D.x, D.z) || 1; for (let i = 0; i < N; i++) { const y = 1 - (i + .5) / N * 2, q = Math.sqrt(1 - y * y), a = i * 2.399963, x = Math.cos(a) * q, z = Math.sin(a) * q, h = Math.max(y, 0), dt = Math.max(0, x * D.x + y * D.y + z * D.z), side = lerp(.62, 1.12, .5 + .5 * (x * D.x + z * D.z) / (sl * (q || 1))), c = ['r', 'g', 'b'].map(k => { let v = lerp(lerp(low[k], mid[k], ss(0, .16, h)), top[k], ss(.05, .62, h)) * side + S[k] * (.10 * dt ** 7 + .20 * dt ** 48 + 1.1 * dt ** 900); v = lerp(v, lerp(u.uSh.value[k], u.uCl.value[k], .5), .33 * ss(.015, .10, y)); return y < 0 ? lerp(low[k] * .8, gr[k], ss(0, .22, -y)) : v }); ax.forEach((n, k) => { const w = n[0] * x + n[1] * y + n[2] * z; if (w > 0) { const o = out[k]; o[0] += c[0] * w; o[1] += c[1] * w; o[2] += c[2] * w; o[3] += w } }) } AMB.value.forEach((v, k) => { const o = out[k]; v.set(o[0], o[1], o[2]).multiplyScalar(1.35 / o[3]) }) }
 // ---- cars: paint with a clear coat that mirrors the sky colours, trim, lamps, cloth
-export function tinyCar(pal, met, opts = {}) { const u = { uPal: { value: pal }, uMet: { value: met }, uBrake: { value: .25 }, uLit1: { value: 1 }, uTwo: { value: new T.Color('#f2f2ee') }, uSkin: { value: null }, uKit: { value: 0 }, uDirt: { value: 0 }, uShade: { value: 1 }, uFlake: { value: 0 }, uCut: { value: new T.Vector4(0, 9, -9, 0) }, uFill: { value: 0 }, uWh: { value: Array.from({ length: 16 }, () => new T.Matrix4()) } }; const m = tinyMat(opts.gear ? 'gear' : opts.cabin ? 'cabin' : 'car', { u, d: { NP: pal.length, ...(opts.art ? { ART: 1 } : {}), ...(opts.gear ? { GEAR: 1 } : {}), ...(opts.cabin ? { CABIN: 1 } : {}) }, o: { side: T.DoubleSide }, v: `attribute vec4 part; uniform vec4 uPal[ NP ]; uniform float uMet[ NP ], uFill, uBrake, uLit1; varying vec4 vPal; varying vec4 vMS; varying vec3 vO, vON, vN, vW, vA, vE;
+export function tinyCar(pal, met, opts = {}) { const u = { uPal: { value: pal }, uMet: { value: met }, uBrake: { value: .25 }, uLit1: { value: 1 }, uTwo: { value: new T.Color('#f2f2ee') }, uSkin: { value: null }, uKit: { value: 0 }, uDirt: { value: 0 }, uShade: { value: 1 }, uFlake: { value: 0 }, uCut: { value: new T.Vector4(0, 9, -9, 0) }, uFill: { value: 0 }, uWh: { value: Array.from({ length: opts.bike || 16 }, () => new T.Matrix4()) } }; const m = tinyMat(opts.bike ? 'bike' : opts.gear ? 'gear' : opts.cabin ? 'cabin' : 'car', { u, d: { NP: pal.length, ...(opts.art ? { ART: 1 } : {}), ...(opts.gear ? { GEAR: 1 } : {}), ...(opts.bike ? { BIKE: opts.bike } : {}), ...(opts.cabin ? { CABIN: 1 } : {}) }, o: { side: T.DoubleSide }, v: `attribute vec4 part; uniform vec4 uPal[ NP ]; uniform float uMet[ NP ], uFill, uBrake, uLit1; varying vec4 vPal; varying vec4 vMS; varying vec3 vO, vON, vN, vW, vA, vE;
  #ifdef GEAR
   attribute float wi; uniform mat4 uWh[ 16 ];
+ #endif
+ #ifdef BIKE
+  uniform mat4 uWh[ BIKE ]; mat4 pieceOf( vec4 p ) { float a = p.z + .5, b = p.w + .5; float hi = floor( a / 32. ), lo = floor( b / 32. ); float k = .5 + ( hi * 8. + lo ) / 126.; return uWh[ int( a - hi * 32. ) ] * k + uWh[ int( b - lo * 32. ) ] * ( 1. - k ); }
  #endif`, vm: `vec3 P0 = position, n0 = normal;
  #ifdef GEAR
   mat4 wm = uWh[ int( wi + .5 ) ]; P0 = ( wm * vec4( P0, 1. ) ).xyz; n0 = mat3( wm ) * n0; w = M * vec4( P0, 1. ); N = normalize( mat3( M ) * n0 );
+ #endif
+ #ifdef BIKE
+  mat4 wm = pieceOf( part ); P0 = ( wm * vec4( P0, 1. ) ).xyz; n0 = mat3( wm ) * n0; w = M * vec4( P0, 1. ); N = normalize( mat3( M ) * n0 );
  #endif
  int pi = int( part.x + .5 ); vPal = uPal[ pi ]; vMS = vec4( uMet[ pi ], part.y / 255., part.x, 0. ); vO = position; vON = normal; vN = N; vW = w.xyz; vec3 am = ambT( N ); 
  #ifdef CABIN
@@ -82,7 +88,11 @@ export function tinyCar(pal, met, opts = {}) { const u = { uPal: { value: pal },
  #endif
  vec3 c = vPal.rgb, N = normalize( vN ) * ( gl_FrontFacing ? 1. : -1. ), Vd = normalize( cameraPosition - vW ); float rough = vPal.a, coat = vMS.z < .5 ? 1. : 0., gap = 0.;
  #ifdef ART
+  #ifdef BIKE
+  if ( vMS.z < .5 || abs( vMS.z - 24. ) < .5 ) { vec3 an = abs( vON ); vec2 uv = an.x > max( an.y, an.z ) * .82 ? vec2( .5 - sign( vO.x ) * vO.z / 2.6, ( vO.x > 0. ? .005 : .285 ) + ( vO.y - .36 ) / 2.6 ) : vMS.z > 1. ? vec2( .5 - vO.x / 2.6, .79 + ( vO.y - .85 ) / 2.6 ) : vec2( .5 + vO.z / 2.6, .565 + ( vO.x + .28 ) / 2.6 ); vec3 a = texture2D( uSkin, uv ).rgb; c = vMS.z > 1. ? mix( c, vec3( .012 ), a.r * step( vON.z, abs( vON.x ) * .8 ) ) : mix( c, uTwo, uKit > 1.5 ? a.b : uKit > .5 ? a.g : 0. ); }
+  #else
   if ( vMS.z < .5 ) { vec3 an = abs( vON ); vec2 uv = an.x > max( an.y, an.z ) * .82 ? vec2( vO.x > 0. ? .5 - vO.z / 5.2 : .5 + vO.z / 5.2, ( vO.x > 0. ? .005 : .285 ) + ( vO.y - .02 ) / 5.2 ) : vec2( .5 + vO.z / 5.2, .565 + ( vO.x + 1.05 ) / 5.2 ); vec3 a = texture2D( uSkin, uv ).rgb; gap = a.r * step( an.z, max( an.x, an.y ) * 1.6 ); c = mix( c, uTwo, uKit > 1.5 ? a.b : uKit > .5 ? a.g : 0. ) * ( 1. - .93 * gap ); }
+  #endif
  #endif
  #ifndef CABIN
  if ( uDirt > 0. ) { float dk = clamp( uDirt * ( .85 - vO.y * .9 + texture2D( uNoise, vO.zy * .9 + vO.x ).r * .9 ), 0., .92 ); c = mix( c, vec3( .30, .185, .105 ), dk ); coat *= 1. - dk; }

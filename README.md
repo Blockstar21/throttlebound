@@ -1,6 +1,6 @@
 # Throttlebound
 
-One racing game for every kind of racing. You pick the type on the title screen. Street and off-road are playable; dirt bikes, stock cars and open-wheel are listed as coming. Runs in the browser on Quest 1, 2 and 3 (WebXR), phones, computers and Bluetooth controllers. No build step: any static host will serve it.
+One racing game for every kind of racing. You pick the type on the title screen. Street, buggies and dirt bikes are playable; stock cars and open-wheel are listed as coming. Runs in the browser on Quest 1, 2 and 3 (WebXR), phones, computers and Bluetooth controllers. No build step: any static host will serve it.
 
 Everything you see and hear is original and made by the scripts in `tools/`: cars, tracks, names, textures and sounds. The driver and spectators start from the CC0 MakeHuman base mesh.
 
@@ -35,10 +35,18 @@ Everything you see and hear is original and made by the scripts in `tools/`: car
 - Controller: left stick, right/left trigger gas and brake, A nitro, B hand brake, Y view, bumpers gears, Start pause.
 - Touch: slide the left thumb to steer, pedals on the right.
 - Quest: squeeze both grips on the wheel and turn it, or use a thumbstick. Right trigger gas, left trigger brake, A nitro, B hand brake, X back on track, Y pause, press a stick to recenter.
+- Quest on a bike: squeeze both grips on the handlebars, then push one end away or press it down to lean that way. Leaning your own body adds to it. A thumbstick works too.
+
+## Dirt bikes
+- `js/bike.js` is the ride: two wheels, a lean kept apart from the body's heading, jumps, slides and falls. `make(spec, track)` returns a bike or a car from `wheels` in `VEH`.
+- `js/bikeview.js` draws bike and rider as one shape whose pieces (wheels, forks, back arm, limbs) each have a matrix. The rider stands over jumps, sits into corners and puts the inside foot out.
+- `node tools/bike.mjs` makes `assets/bike.bin` and `assets/lite_bike.bin`. Run it after `tools/parts.mjs` too, because the gloves come from there.
+- The track is the course `moto` (Copper Gulch Motocross): the desert land with its own jumps and rollers.
+- Headset view: by default the horizon stays level, the bike leans about half as much under you, and you slide across a little to stay over the bars. Settings has 'Tilts with you' for those who want the lean. A fall fades out and puts you back on, without rolling the view.
+- Measured in `lite`, both eyes: 88 draws and 228,000 triangles on the start line, 72 to 86 draws and 120,000 to 190,000 triangles while racing.
 
 ## Adding a type
 1. Vehicle numbers in `VEH`, a body in `tools/cars.mjs` or `tools/parts.mjs`. 2. A course in `js/courses.js`, then `tools/bake_world.mjs <id>` and `tools/light.py`. 3. Flip `ready` in `js/title.js`.
-- Dirt bikes need a two-wheel lean model, a rider and handlebars for the headset.
 - Stock cars need a banked oval (track banking is already in `track.js`), pack drafting (slipstream is in `race.js`) and pit rules.
 - Open-wheel needs a circuit, stronger downforce (`df`), and an open cockpit.
 

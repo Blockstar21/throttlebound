@@ -7,7 +7,7 @@ export const PATROL = 'Ferrow Coast Patrol';
 // Every kind of racing. A kind joins the menu for real when ready is true and it has a course and vehicles.
 export const TYPES = [
   { id: 'street', name: 'Street', line: 'Souped-up cars on a sunset coast road', ready: true, course: 'cape', cars: ['kestrel', 'marauder', 'vantage9'], rivals: ['kestrel', 'marauder', 'vantage9'], nitro: true, cops: true },
-  { id: 'offroad', name: 'Off-road', line: 'Long-travel buggies, jumps and whoops', ready: true, course: 'gulch', cars: ['buggy', 'badger'], rivals: ['buggy', 'badger'], nitro: false },
-  { id: 'dirtbike', name: 'Dirt bikes', line: 'Motocross, lean and air', ready: false },
+  { id: 'offroad', name: 'Buggies', group: 'Off-road', line: 'Long-travel springs, jumps and whoops', ready: true, course: 'gulch', cars: ['buggy', 'badger'], rivals: ['buggy', 'badger'], nitro: false },
+  { id: 'dirtbike', name: 'Dirt bikes', group: 'Off-road', line: 'Lean into corners, clear the jumps', ready: true, course: 'moto', cars: ['cricket', 'gila'], rivals: ['cricket', 'gila'], nitro: false, ride: 'Bike' },
   { id: 'stock', name: 'Stock cars', line: 'Pack racing on banked ovals', ready: false },
   { id: 'open', name: 'Open-wheel', line: 'Winged single-seaters on circuits', ready: false }];
