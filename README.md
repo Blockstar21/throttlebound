@@ -1,6 +1,6 @@
 # Throttlebound
 
-One racing game for every kind of racing. You pick the type on the title screen. Street, buggies and dirt bikes are playable; stock cars and open-wheel are listed as coming. Runs in the browser on Quest 1, 2 and 3 (WebXR), phones, computers and Bluetooth controllers. No build step: any static host will serve it.
+One racing game for every kind of racing. You pick the type on the title screen. Street, buggies, dirt bikes and stock cars are playable; open-wheel is listed as coming. Runs in the browser on Quest 1, 2 and 3 (WebXR), phones, computers and Bluetooth controllers. No build step: any static host will serve it.
 
 Everything you see and hear is original and made by the scripts in `tools/`: cars, tracks, names, textures and sounds. The driver and spectators start from the CC0 MakeHuman base mesh.
 
@@ -42,12 +42,17 @@ Everything you see and hear is original and made by the scripts in `tools/`: car
 - `js/bikeview.js` draws bike and rider as one shape whose pieces (wheels, forks, back arm, limbs) each have a matrix. The rider stands over jumps, sits into corners and puts the inside foot out.
 - `node tools/bike.mjs` makes `assets/bike.bin` and `assets/lite_bike.bin`. Run it after `tools/parts.mjs` too, because the gloves come from there.
 - The track is the course `moto` (Copper Gulch Motocross): the desert land with its own jumps and rollers.
-- Headset view: by default the horizon stays level, the bike leans about half as much under you, and you slide across a little to stay over the bars. Settings has 'Tilts with you' for those who want the lean. A fall fades out and puts you back on, without rolling the view.
+- Headset view: by default the horizon stays level, the bike leans about half as much under you, and you slide across a little to stay over the bars. Settings has 'Tilts with you' for those who want the lean. A fall fades out and puts you back on, without rolling the view. From outside, the rider comes off and tumbles clear of the bike (`toss()` in `js/bikeview.js`).
 - Measured in `lite`, both eyes: 88 draws and 228,000 triangles on the start line, 72 to 86 draws and 120,000 to 190,000 triangles while racing.
+
+## Stock cars
+- The course `oval` (Kettle Hill Speedway) is a steep banked track with a flat apron, a painted outer wall, catch fence, packed stands and a pit lane. `D.pack` turns on the pack driver in `js/ai.js`: lanes, drafting, and pulling out to pass. `node tools/pack.mjs oval 7 90` runs a field with no graphics and counts hits and lead changes.
+- `js/livery.js` paints every car at load: colours, a three-figure number and made-up sponsors. Nothing in it comes from a real team or company. `js/venue.js` has the crowd, fences and live position board. Their shapes come from `tools/venue.mjs` and `tools/crowd.mjs`.
+- The cabin (`rdash` in `tools/parts.mjs`) has its own light version in `tools/rdash_lite.bin`, which `tools/lite.mjs` picks up.
+- The field is 7 cars in `lite`, 8 on phones and newer headsets, 12 on computers. Measured in `lite`, both eyes: about 180 draws and 330,000 triangles on the start line, 96 to 186 draws and 175,000 to 336,000 triangles while racing.
 
 ## Adding a type
 1. Vehicle numbers in `VEH`, a body in `tools/cars.mjs` or `tools/parts.mjs`. 2. A course in `js/courses.js`, then `tools/bake_world.mjs <id>` and `tools/light.py`. 3. Flip `ready` in `js/title.js`.
-- Stock cars need a banked oval (track banking is already in `track.js`), pack drafting (slipstream is in `race.js`) and pit rules.
 - Open-wheel needs a circuit, stronger downforce (`df`), and an open cockpit.
 
 ## Playing with friends (not built)

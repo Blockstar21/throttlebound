@@ -12,14 +12,20 @@ export const LIVE = `uniform samplerCube uLive; uniform float uLiveK; vec3 mirro
  #endif
  return e; }`;
 export function carMaterial(opts = {}) { const pal = PAL.map(p => new T.Vector4(p[0], p[1], p[2], p[3])), met = PAL.map(p => p[4]); if (patch.tiny) return tinyCar(pal, met, opts); const u = { uPal: { value: pal }, uMet: { value: met }, uBrake: { value: .25 }, uLit: { value: 1 }, uTwo: { value: new T.Color('#f2f2ee') }, uSkin: { value: null }, uKit: { value: 0 }, uDirt: { value: 0 }, uShade: { value: 1 }, uFlake: { value: 1 }, uCut: { value: new T.Vector4(0, 9, -9, 0) }, uFill: { value: 0 } }; const m = new T.MeshStandardMaterial({ side: T.DoubleSide, shadowSide: T.DoubleSide }); const n = PAL.length;
-  patch(m, { uniforms: u, lamps: true, defines: { NP: n, ...(opts.live ? { USE_LIVE: 1 } : {}), ...(opts.art ? { USE_ART: 1 } : {}), ...(opts.bike ? { BIKE: 1 } : {}) }, vPars: `attribute vec4 part; uniform vec4 uPal[ NP ]; uniform float uMet[ NP ]; varying vec4 vPal; varying vec3 vMS; varying vec3 vO; varying vec3 vON; varying float vId;`, vBegin: `int pi = int( part.x + .5 ); vPal = uPal[ pi ]; vMS = vec3( uMet[ pi ], part.y / 255., part.z / 255. ); vId = part.x; vO = position; vON = normal;`,
+  patch(m, { uniforms: u, lamps: true, defines: { NP: n, ...(opts.live ? { USE_LIVE: 1 } : {}), ...(opts.art ? { USE_ART: 1 } : {}), ...(opts.liv ? { LIV: 1 } : {}), ...(opts.bike ? { BIKE: 1 } : {}) }, vPars: `attribute vec4 part; uniform vec4 uPal[ NP ]; uniform float uMet[ NP ]; varying vec4 vPal; varying vec3 vMS; varying vec3 vO; varying vec3 vON; varying float vId;`, vBegin: `int pi = int( part.x + .5 ); vPal = uPal[ pi ]; vMS = vec3( uMet[ pi ], part.y / 255., part.z / 255. ); vId = part.x; vO = position; vON = normal;`,
     fPars: `varying vec4 vPal; varying vec3 vMS; varying vec3 vO; varying vec3 vON; varying float vId; uniform vec4 uCut; uniform float uFill; uniform float uBrake, uLit, uKit, uDirt, uShade, uFlake; uniform vec3 uTwo; uniform sampler2D uSkin, uNoise; float isP, coatK, gapK;`,
     color: `if ( uCut.x > .5 && vO.y > uCut.y && vO.z < uCut.z && abs( vO.x ) < uCut.w + ( vO.z < -.2 ? 0. : .1 ) && vO.z > uCut.x - 9. + .55 * vO.x * vO.x ) discard; { float cz = vO.z - ( uCut.x - 9. + .50 * vO.x * vO.x ); if ( uCut.x > .5 && cz > -.004 && cz < .30 && vO.y > uCut.y - .20 && vO.y < uCut.y + .02 && abs( vO.x ) < uCut.w - .035 ) discard; } if ( uCut.x > .5 && abs( vId - 8. ) < .5 && abs( vO.x ) > .44 && vO.y > uCut.y - .60 && vO.z < uCut.z + .22 ) discard; isP = step( vId, .5 ); coatK = isP; gapK = 0.; vec3 baseC = vPal.rgb; 
     #ifdef USE_ART
     #ifdef BIKE
     if ( isP > .5 || abs( vId - 24. ) < .5 ) { vec3 an = abs( vON ); vec2 uv; if ( an.x > max( an.y, an.z ) * .82 ) uv = vec2( .5 - sign( vO.x ) * vO.z / 2.6, ( vO.x > 0. ? .005 : .285 ) + ( vO.y - .36 ) / 2.6 ); else if ( isP < .5 ) uv = vec2( .5 - vO.x / 2.6, .79 + ( vO.y - .85 ) / 2.6 ); else uv = vec2( .5 + vO.z / 2.6, .565 + ( vO.x + .28 ) / 2.6 ); vec3 art = texture2D( uSkin, uv ).rgb; if ( isP < .5 ) baseC = mix( baseC, vec3( .012 ), art.r * step( vON.z, abs( vON.x ) * .8 ) ); else baseC = mix( baseC, uTwo, uKit > 1.5 ? art.b : uKit > .5 ? art.g : 0. ); }
     #else
-    if ( isP > .5 ) { vec3 an = abs( vON ); vec2 uv; if ( an.x > max( an.y, an.z ) * .82 ) uv = vec2( vO.x > 0. ? .5 - vO.z / 5.2 : .5 + vO.z / 5.2, ( vO.x > 0. ? .005 : .285 ) + ( vO.y - .02 ) / 5.2 ); else uv = vec2( .5 + vO.z / 5.2, .565 + ( vO.x + 1.05 ) / 5.2 ); vec3 art = texture2D( uSkin, uv ).rgb; gapK = art.r * step( an.z, max( an.x, an.y ) * 1.6 ); float s = uKit > 1.5 ? art.b : uKit > .5 ? art.g : 0.; baseC = mix( baseC, uTwo, s ); }
+    if ( isP > .5 ) { vec3 an = abs( vON ); vec2 uv; if ( an.x > max( an.y, an.z ) * .82 ) uv = vec2( vO.x > 0. ? .5 - vO.z / 5.2 : .5 + vO.z / 5.2, ( vO.x > 0. ? .005 : .285 ) + ( vO.y - .02 ) / 5.2 ); else uv = vec2( .5 + vO.z / 5.2, .565 + ( vO.x + 1.05 ) / 5.2 ); vec3 art = texture2D( uSkin, uv ).rgb;
+    #ifdef LIV
+    baseC = art;
+    #else
+    gapK = art.r * step( an.z, max( an.x, an.y ) * 1.6 ); float s = uKit > 1.5 ? art.b : uKit > .5 ? art.g : 0.; baseC = mix( baseC, uTwo, s );
+    #endif
+    }
     #endif
     #endif
     diffuseColor.rgb = baseC * ( 1. - .93 * gapK ); if ( uDirt > 0. ) { float dn = texture2D( uNoise, vO.zy * .9 + vO.x ).r; float dk = clamp( uDirt * ( 1.15 - vO.y * .9 + dn * .9 - .3 ), 0., .92 ); diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .30, .185, .105 ), dk ); coatK *= 1. - dk; }`,
