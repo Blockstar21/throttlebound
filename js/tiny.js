@@ -89,9 +89,9 @@ export function tinyCar(pal, met, opts = {}) { const u = { uPal: { value: pal },
  vec3 c = vPal.rgb, N = normalize( vN ) * ( gl_FrontFacing ? 1. : -1. ), Vd = normalize( cameraPosition - vW ); float rough = vPal.a, coat = vMS.z < .5 ? 1. : 0., gap = 0.;
  #ifdef ART
   #ifdef BIKE
-  if ( vMS.z < .5 || abs( vMS.z - 24. ) < .5 ) { vec3 an = abs( vON ); vec2 uv = an.x > max( an.y, an.z ) * .82 ? vec2( .5 - sign( vO.x ) * vO.z / 2.6, ( vO.x > 0. ? .005 : .285 ) + ( vO.y - .36 ) / 2.6 ) : vMS.z > 1. ? vec2( .5 - vO.x / 2.6, .79 + ( vO.y - .85 ) / 2.6 ) : vec2( .5 + vO.z / 2.6, .565 + ( vO.x + .28 ) / 2.6 ); vec3 a = texture2D( uSkin, uv ).rgb; c = vMS.z > 1. ? mix( c, vec3( .012 ), a.r * step( vON.z, abs( vON.x ) * .8 ) ) : mix( c, uTwo, uKit > 1.5 ? a.b : uKit > .5 ? a.g : 0. ); }
+  if ( vMS.z < .5 || abs( vMS.z - 24. ) < .5 ) { vec3 an = abs( vON ); bool sd = an.x > max( an.y, an.z ) * .82; vec2 g1 = vec2( dFdx( vO.z ), sd ? dFdx( vO.y ) : dFdx( vO.x ) ), g2 = vec2( dFdy( vO.z ), sd ? dFdy( vO.y ) : dFdy( vO.x ) ); vec2 uv = an.x > max( an.y, an.z ) * .82 ? vec2( .5 - sign( vO.x ) * vO.z / 2.6, ( vO.x > 0. ? .005 : .285 ) + ( vO.y - .36 ) / 2.6 ) : vMS.z > 1. ? vec2( .5 - vO.x / 2.6, .79 + ( vO.y - .85 ) / 2.6 ) : vec2( .5 + vO.z / 2.6, .565 + ( vO.x + .28 ) / 2.6 ); vec3 a = textureGrad( uSkin, uv, g1 / 2.6, g2 / 2.6 ).rgb; c = vMS.z > 1. ? mix( c, vec3( .012 ), a.r * step( vON.z, abs( vON.x ) * .8 ) ) : mix( c, uTwo, uKit > 1.5 ? a.b : uKit > .5 ? a.g : 0. ); }
   #else
-  if ( vMS.z < .5 ) { vec3 an = abs( vON ); vec2 uv = an.x > max( an.y, an.z ) * .82 ? vec2( vO.x > 0. ? .5 - vO.z / 5.2 : .5 + vO.z / 5.2, ( vO.x > 0. ? .005 : .285 ) + ( vO.y - .02 ) / 5.2 ) : vec2( .5 + vO.z / 5.2, .565 + ( vO.x + 1.05 ) / 5.2 ); vec3 a = texture2D( uSkin, uv ).rgb;
+  if ( vMS.z < .5 ) { vec3 an = abs( vON ); bool sd = an.x > max( an.y, an.z ) * .82; vec2 g1 = vec2( dFdx( vO.z ), sd ? dFdx( vO.y ) : dFdx( vO.x ) ), g2 = vec2( dFdy( vO.z ), sd ? dFdy( vO.y ) : dFdy( vO.x ) ); vec2 uv = an.x > max( an.y, an.z ) * .82 ? vec2( vO.x > 0. ? .5 - vO.z / 5.2 : .5 + vO.z / 5.2, ( vO.x > 0. ? .005 : .285 ) + ( vO.y - .02 ) / 5.2 ) : vec2( .5 + vO.z / 5.2, .565 + ( vO.x + 1.05 ) / 5.2 ); vec3 a = textureGrad( uSkin, uv, g1 / 5.2, g2 / 5.2 ).rgb;
   #ifdef LIV
   c = a;
   #else
@@ -107,7 +107,7 @@ export function tinyCar(pal, met, opts = {}) { const u = { uPal: { value: pal },
  #ifdef CABIN
   col += ( c * vMS.x + .03 * ( 1. - rough ) ) * ( vA * 1.6 + envT( R ) * .25 * ( 1. - rough ) * occ ) + uSunC * pow( rs, 30. ) * .05 * uShade * ( 1. - rough );
  #else
-  vec3 e = mix( envT( R ), vA, vMS.x > .5 ? rough * .7 : 0. ) * occ; float k = max( coat * ( .045 + .955 * f5 ) * ( 1. - gap ), vMS.z > 14.5 && vMS.z < 15.5 ? .05 + .7 * f5 : ( 1. - rough ) * ( .04 + .3 * f5 ) ); col += e * ( k + vMS.x * c ) + uSunC * ( pow( rs, 220. ) * 2.6 * coat + pow( rs, 24. ) * .35 * vMS.x * c ) * uShade * occ;
+  vec3 e = mix( envT( R ), vA, vMS.x > .5 ? rough * .7 : 0. ) * occ; float k = max( coat * ( .045 + .955 * f5 ) * ( 1. - gap ), vMS.z > 14.5 && vMS.z < 15.5 ? .34 + .6 * f5 : ( 1. - rough ) * ( .04 + .3 * f5 ) ); col += e * ( k + vMS.x * c ) + uSunC * ( pow( rs, 220. ) * 2.6 * coat + pow( rs, 24. ) * .35 * vMS.x * c ) * uShade * occ;
  #endif
  gl_FragColor = outT( col + vE );` }); m.u = u; m.wh = u.uWh; return m }
 // ---- mirrors: no second look at the road. The sky cube, a painted road running back, and a spot for each car behind

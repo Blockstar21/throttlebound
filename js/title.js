@@ -10,4 +10,4 @@ export const TYPES = [
   { id: 'offroad', name: 'Buggies', group: 'Off-road', line: 'Long-travel springs, jumps and whoops', ready: true, course: 'gulch', cars: ['buggy', 'badger'], rivals: ['buggy', 'badger'], nitro: false },
   { id: 'dirtbike', name: 'Dirt bikes', group: 'Off-road', line: 'Lean into corners, clear the jumps', ready: true, course: 'moto', cars: ['cricket', 'gila'], rivals: ['cricket', 'gila'], nitro: false, ride: 'Bike' },
   { id: 'stock', name: 'Stock cars', line: 'Pack racing on a steep banked oval', ready: true, course: 'oval', cars: ['ironside', 'cormorant'], rivals: ['ironside', 'cormorant'], nitro: false },
-  { id: 'open', name: 'Open-wheel', line: 'Winged single-seaters on circuits', ready: false }];
+  { id: 'open', name: 'Open-wheel', line: 'Winged single-seaters on a fast circuit', ready: true, course: 'ring', cars: ['merlin', 'tempest'], rivals: ['merlin', 'tempest'], nitro: false }];

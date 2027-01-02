@@ -1,6 +1,6 @@
 # Throttlebound
 
-One racing game for every kind of racing. You pick the type on the title screen. Street, buggies, dirt bikes and stock cars are playable; open-wheel is listed as coming. Runs in the browser on Quest 1, 2 and 3 (WebXR), phones, computers and Bluetooth controllers. No build step: any static host will serve it.
+One racing game for every kind of racing. You pick the type on the title screen. Street, buggies, dirt bikes, stock cars and open-wheel are all playable. Runs in the browser on Quest 1, 2 and 3 (WebXR), phones, computers and Bluetooth controllers. No build step: any static host will serve it.
 
 Everything you see and hear is original and made by the scripts in `tools/`: cars, tracks, names, textures and sounds. The driver and spectators start from the CC0 MakeHuman base mesh.
 
@@ -51,9 +51,14 @@ Everything you see and hear is original and made by the scripts in `tools/`: car
 - The cabin (`rdash` in `tools/parts.mjs`) has its own light version in `tools/rdash_lite.bin`, which `tools/lite.mjs` picks up.
 - The field is 7 cars in `lite`, 8 on phones and newer headsets, 12 on computers. Measured in `lite`, both eyes: about 180 draws and 330,000 triangles on the start line, 96 to 186 draws and 175,000 to 336,000 triangles while racing.
 
+## Open-wheel
+- The course `ring` (Larkmoor Circuit) is about two miles, with curbs, gravel outside the bends, tyre walls and stands on the main straight.
+- `tools/open.mjs` sculpts both cars (`merlin`, `tempest`) and their steering wheel. They are our own designs. Run `node tools/lite.mjs` afterwards.
+- Grip grows with speed (`df`, `ab` is the share on the front axle). `aid` in `VEH` is the help that stops them spinning; without it they go round when steered with a thumbstick. Players who turn steering help down in Settings get less of it.
+- Measured in `lite`, both eyes, 5 cars: 170 draws and 312,000 triangles on the start line, 98 to 182 draws and 200,000 to 332,000 triangles while racing.
+
 ## Adding a type
 1. Vehicle numbers in `VEH`, a body in `tools/cars.mjs` or `tools/parts.mjs`. 2. A course in `js/courses.js`, then `tools/bake_world.mjs <id>` and `tools/light.py`. 3. Flip `ready` in `js/title.js`.
-- Open-wheel needs a circuit, stronger downforce (`df`), and an open cockpit.
 
 ## Playing with friends (not built)
 Physics and race rules have no graphics in them and take plain inputs, so cars from other players can be added to `Race.cars`. It needs a small server, a lobby link, and smoothing for remote cars.
